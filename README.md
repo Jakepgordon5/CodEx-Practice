@@ -29,3 +29,5 @@ You can load many restaurants beyond the sample dataset by using the **Google Pl
 4. Pan/zoom the map and reload to fetch places for a new viewport.
 
 > Note: Google Places pagination and quotas apply; this fetches a large viewport subset, not literally every place in NYC in one request.
+- For Resy/OpenTable/Tock entries, the app now links to provider search results (less maintenance than hardcoded venue URLs).
+- `direct` provider entries still use the restaurant's own website URL.

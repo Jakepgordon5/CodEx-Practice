@@ -54,6 +54,9 @@ function isOpenNow(restaurant) {
 
   const { dayName, minutes } = getCurrentETWeekdayAndMinutes();
   const today = restaurant.availability?.[dayName];
+function isOpenNow(availability) {
+  const { dayName, minutes } = getCurrentETWeekdayAndMinutes();
+  const today = availability[dayName];
   if (!today || !today.open || !today.close) {
     return false;
   }
@@ -68,6 +71,7 @@ function markerColor(provider) {
     tock: '#a78bfa',
     direct: '#facc15',
     google: '#65a8ff'
+    direct: '#facc15'
   }[provider] || '#93c5fd';
 }
 
@@ -78,11 +82,13 @@ function providerLabel(provider) {
     tock: 'Tock',
     direct: 'Website',
     google: 'Google Maps'
+    direct: 'Website'
   }[provider] || 'Reservation site';
 }
 
 function buildReservationUrl(restaurant) {
   if (restaurant.provider === 'direct' || restaurant.provider === 'google') {
+  if (restaurant.provider === 'direct') {
     return restaurant.url;
   }
 
@@ -121,6 +127,9 @@ function applyFilters() {
     if (borough !== 'all' && (r.borough || 'Other') !== borough) return false;
     if (provider !== 'all' && r.provider !== provider) return false;
     if (onlyOpen && !isOpenNow(r)) return false;
+    if (borough !== 'all' && r.borough !== borough) return false;
+    if (provider !== 'all' && r.provider !== provider) return false;
+    if (onlyOpen && !isOpenNow(r.availability)) return false;
     return true;
   });
 
@@ -141,6 +150,7 @@ function applyFilters() {
     dot.bindPopup(`
       <strong>${r.name}</strong><br />
       ${(r.neighborhood || 'Unknown area')}, ${(r.borough || 'Other')}<br />
+      ${r.neighborhood}, ${r.borough}<br />
       Provider: ${providerLabel(r.provider)}<br />
       <a href="${reservationUrl}" target="_blank" rel="noopener noreferrer">${bookingLabel}</a>
     `);
@@ -152,6 +162,8 @@ function applyFilters() {
       <h3>${r.name}</h3>
       <p>${r.neighborhood || 'Unknown area'}, ${r.borough || 'Other'}</p>
       <p>${isOpenNow(r) ? 'Open now' : 'Closed now'} · ${providerLabel(r.provider)}</p>
+      <p>${r.neighborhood}, ${r.borough}</p>
+      <p>${isOpenNow(r.availability) ? 'Open now' : 'Closed now'} · ${providerLabel(r.provider)}</p>
       <a href="${reservationUrl}" target="_blank" rel="noopener noreferrer">${bookingLabel}</a>
     `;
     results.appendChild(li);
@@ -319,6 +331,13 @@ async function init() {
   state.restaurants = data.restaurants;
 
   refreshBoroughOptions();
+  const boroughs = [...new Set(state.restaurants.map((r) => r.borough))].sort();
+  boroughs.forEach((b) => {
+    const opt = document.createElement('option');
+    opt.value = b;
+    opt.textContent = b;
+    boroughFilter.appendChild(opt);
+  });
 
   boroughFilter.addEventListener('change', applyFilters);
   providerFilter.addEventListener('change', applyFilters);

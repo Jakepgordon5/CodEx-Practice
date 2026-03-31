@@ -55,6 +55,7 @@ body {
 .controls select,
 .controls input,
 .controls button {
+.controls select {
   display: block;
   width: 100%;
 }
@@ -68,6 +69,7 @@ body {
 .controls select,
 .controls input,
 .controls button {
+.controls select {
   padding: 0.5rem;
   border-radius: 8px;
   border: 1px solid #364a72;
