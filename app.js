@@ -58,6 +58,30 @@ function markerColor(provider) {
   }[provider] || '#93c5fd';
 }
 
+function providerLabel(provider) {
+  return {
+    resy: 'Resy',
+    opentable: 'OpenTable',
+    tock: 'Tock',
+    direct: 'Website'
+  }[provider] || 'Reservation site';
+}
+
+function buildReservationUrl(restaurant) {
+  if (restaurant.provider === 'direct') {
+    return restaurant.url;
+  }
+
+  const query = encodeURIComponent(`${restaurant.name} ${restaurant.neighborhood} NYC`);
+  const searchUrls = {
+    resy: `https://resy.com/cities/new-york-ny/search?query=${query}`,
+    opentable: `https://www.opentable.com/s?term=${query}`,
+    tock: `https://www.exploretock.com/search?city=New%20York&query=${query}`
+  };
+
+  return searchUrls[restaurant.provider] || restaurant.url;
+}
+
 function clearMarkers() {
   state.markers.forEach((m) => m.remove());
   state.markers = [];
@@ -79,6 +103,9 @@ function applyFilters() {
   results.innerHTML = '';
 
   filtered.forEach((r) => {
+    const reservationUrl = buildReservationUrl(r);
+    const bookingLabel = `View on ${providerLabel(r.provider)}`;
+
     const dot = L.circleMarker([r.lat, r.lng], {
       radius: 8,
       color: markerColor(r.provider),
@@ -89,8 +116,8 @@ function applyFilters() {
     dot.bindPopup(`
       <strong>${r.name}</strong><br />
       ${r.neighborhood}, ${r.borough}<br />
-      Provider: ${r.provider}<br />
-      <a href="${r.url}" target="_blank" rel="noopener noreferrer">Book reservation</a>
+      Provider: ${providerLabel(r.provider)}<br />
+      <a href="${reservationUrl}" target="_blank" rel="noopener noreferrer">${bookingLabel}</a>
     `);
 
     state.markers.push(dot);
@@ -99,8 +126,8 @@ function applyFilters() {
     li.innerHTML = `
       <h3>${r.name}</h3>
       <p>${r.neighborhood}, ${r.borough}</p>
-      <p>${isOpenNow(r.availability) ? 'Open now' : 'Closed now'} · ${r.provider}</p>
-      <a href="${r.url}" target="_blank" rel="noopener noreferrer">Book reservation</a>
+      <p>${isOpenNow(r.availability) ? 'Open now' : 'Closed now'} · ${providerLabel(r.provider)}</p>
+      <a href="${reservationUrl}" target="_blank" rel="noopener noreferrer">${bookingLabel}</a>
     `;
     results.appendChild(li);
   });

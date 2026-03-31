@@ -16,4 +16,5 @@ Then open: <http://localhost:8000>
 
 - Data lives in `data/reservations.json`.
 - Current "Open now" state is calculated in **America/New_York** time.
-- This starter uses curated sample reservation links; you can replace with a live API feed.
+- For Resy/OpenTable/Tock entries, the app now links to provider search results (less maintenance than hardcoded venue URLs).
+- `direct` provider entries still use the restaurant's own website URL.
