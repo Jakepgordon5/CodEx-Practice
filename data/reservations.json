@@ -1,0 +1,106 @@
+{
+  "restaurants": [
+    {
+      "name": "Loring Place",
+      "borough": "Manhattan",
+      "neighborhood": "Greenwich Village",
+      "provider": "resy",
+      "url": "https://resy.com/cities/new-york-ny/venues/loring-place",
+      "lat": 40.7339,
+      "lng": -74.0015,
+      "availability": {
+        "mon": { "open": "17:00", "close": "22:00" },
+        "tue": { "open": "17:00", "close": "22:00" },
+        "wed": { "open": "17:00", "close": "22:00" },
+        "thu": { "open": "17:00", "close": "22:30" },
+        "fri": { "open": "17:00", "close": "23:00" },
+        "sat": { "open": "11:00", "close": "23:00" },
+        "sun": { "open": "11:00", "close": "21:30" }
+      }
+    },
+    {
+      "name": "Oxomoco",
+      "borough": "Brooklyn",
+      "neighborhood": "Greenpoint",
+      "provider": "opentable",
+      "url": "https://www.opentable.com/r/oxomoco-brooklyn",
+      "lat": 40.7294,
+      "lng": -73.9578,
+      "availability": {
+        "mon": { "open": "17:00", "close": "22:00" },
+        "tue": { "open": "17:00", "close": "22:00" },
+        "wed": { "open": "17:00", "close": "22:00" },
+        "thu": { "open": "17:00", "close": "22:00" },
+        "fri": { "open": "17:00", "close": "23:00" },
+        "sat": { "open": "12:00", "close": "23:00" },
+        "sun": { "open": "12:00", "close": "21:30" }
+      }
+    },
+    {
+      "name": "Atomix",
+      "borough": "Manhattan",
+      "neighborhood": "NoMad",
+      "provider": "tock",
+      "url": "https://www.exploretock.com/atomix",
+      "lat": 40.7447,
+      "lng": -73.9868,
+      "availability": {
+        "wed": { "open": "17:30", "close": "22:00" },
+        "thu": { "open": "17:30", "close": "22:00" },
+        "fri": { "open": "17:30", "close": "22:30" },
+        "sat": { "open": "17:30", "close": "22:30" }
+      }
+    },
+    {
+      "name": "Via Carota",
+      "borough": "Manhattan",
+      "neighborhood": "West Village",
+      "provider": "direct",
+      "url": "https://www.viacarota.com/",
+      "lat": 40.7333,
+      "lng": -74.0038,
+      "availability": {
+        "mon": { "open": "16:00", "close": "22:00" },
+        "tue": { "open": "16:00", "close": "22:00" },
+        "wed": { "open": "16:00", "close": "22:00" },
+        "thu": { "open": "16:00", "close": "22:30" },
+        "fri": { "open": "16:00", "close": "23:00" },
+        "sat": { "open": "11:00", "close": "23:00" },
+        "sun": { "open": "11:00", "close": "21:30" }
+      }
+    },
+    {
+      "name": "The Bonnie",
+      "borough": "Queens",
+      "neighborhood": "Astoria",
+      "provider": "opentable",
+      "url": "https://www.opentable.com/r/the-bonnie-astoria",
+      "lat": 40.7691,
+      "lng": -73.9266,
+      "availability": {
+        "mon": { "open": "16:00", "close": "22:00" },
+        "tue": { "open": "16:00", "close": "22:00" },
+        "wed": { "open": "16:00", "close": "22:00" },
+        "thu": { "open": "16:00", "close": "23:00" },
+        "fri": { "open": "16:00", "close": "23:30" },
+        "sat": { "open": "11:00", "close": "23:30" },
+        "sun": { "open": "11:00", "close": "21:00" }
+      }
+    },
+    {
+      "name": "Enoteca Maria",
+      "borough": "Staten Island",
+      "neighborhood": "St. George",
+      "provider": "direct",
+      "url": "https://www.enotecamaria.com/",
+      "lat": 40.6437,
+      "lng": -74.0777,
+      "availability": {
+        "thu": { "open": "17:00", "close": "21:00" },
+        "fri": { "open": "17:00", "close": "21:30" },
+        "sat": { "open": "17:00", "close": "21:30" },
+        "sun": { "open": "17:00", "close": "20:30" }
+      }
+    }
+  ]
+}

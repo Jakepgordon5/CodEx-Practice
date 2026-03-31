@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYC Reservations Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>NYC Open Reservations</h1>
+      <p>Find restaurants with currently open reservation windows.</p>
+    </header>
+
+    <main class="layout">
+      <section class="controls" aria-label="Reservation filters">
+        <label for="boroughFilter">Borough</label>
+        <select id="boroughFilter">
+          <option value="all">All boroughs</option>
+        </select>
+
+        <label for="providerFilter">Provider</label>
+        <select id="providerFilter">
+          <option value="all">All providers</option>
+          <option value="resy">Resy</option>
+          <option value="opentable">OpenTable</option>
+          <option value="tock">Tock</option>
+          <option value="direct">Direct</option>
+        </select>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="openOnly" checked />
+          Open now only
+        </label>
+
+        <hr />
+        <h2>Expand to Google Maps</h2>
+        <p class="hint">Load places in the current map viewport using Google Places API.</p>
+
+        <label for="googleApiKey">Google API key</label>
+        <input id="googleApiKey" type="password" placeholder="AIza..." />
+        <button id="loadGoogleBtn" type="button">Load Google places in view</button>
+
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="map-wrap">
+        <div id="map" aria-label="Map of NYC reservations"></div>
+      </section>
+
+      <aside class="list-wrap" aria-label="Reservation list">
+        <h2>Matching spots</h2>
+        <ul id="results"></ul>
+      </aside>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
