@@ -52,6 +52,9 @@ body {
 }
 
 .controls label,
+.controls select,
+.controls input,
+.controls button {
 .controls select {
   display: block;
   width: 100%;
@@ -63,12 +66,37 @@ body {
   font-weight: 600;
 }
 
+.controls select,
+.controls input,
+.controls button {
 .controls select {
   padding: 0.5rem;
   border-radius: 8px;
   border: 1px solid #364a72;
   color: var(--text);
   background: var(--panel-soft);
+}
+
+.controls button {
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+
+.controls h2 {
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+
+.controls hr {
+  border: 0;
+  border-top: 1px solid #2a3b5e;
+  margin: 1rem 0;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .checkbox-row {
@@ -123,6 +151,7 @@ a {
 #status {
   margin-top: 1rem;
   color: var(--muted);
+  min-height: 1.2rem;
 }
 
 @media (max-width: 1100px) {
